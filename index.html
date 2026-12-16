@@ -202,7 +202,7 @@
   .chips li.key{background:var(--accent-soft); color:var(--accent)}
 
   /* ---------- achievements ---------- */
-  .ach-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .ach-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:16px}
   .ach{
     border:1px solid var(--line); border-radius:var(--radius);
     padding:24px; background:var(--surface);
@@ -564,18 +564,8 @@
     <div class="ach-grid">
       <article class="ach">
         <div class="metric">150</div>
-        <h3>Sales order lines maintained daily</h3>
-        <p>Every day, as part of day-to-day order processing and tracking in Microsoft Dynamics Navision 365.</p>
-      </article>
-      <article class="ach">
-        <div class="metric">150+</div>
-        <h3>Items per line, minimum</h3>
-        <p>Each sales order line carries a minimum of 150+ items — no small or simple orders in the daily run.</p>
-      </article>
-      <article class="ach">
-        <div class="metric">22,500+</div>
-        <h3>Items handled every day</h3>
-        <p>Across 150 lines at 150+ items each, that is over twenty-two thousand items moving through sales orders daily.</p>
+        <h3>Sales order lines processed daily</h3>
+        <p>Processed and tracked 150 sales order lines daily in Microsoft Dynamics NAV.</p>
       </article>
     </div>
   </section>
