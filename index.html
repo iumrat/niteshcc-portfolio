@@ -451,6 +451,67 @@ footer{background:#080e17}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion-on .fx-pending{opacity:1;transform:none}}
 @media print{:root{color-scheme:light}body,.snapshot,.contact,.pillar,.job,.skill-group,.ach,.edu,.tech{background:#fff!important;color:#000!important}body *{color:#000!important;text-shadow:none!important}h1 span:last-child{background:none!important}.photo-card,.hero::before,.ach::after{display:none}.motion-on .fx-pending{opacity:1;transform:none}}
 
+
+/* Kinetic type: one motion language from the masthead through the footer. */
+.mast-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.mast-meta .system-label{margin:0}
+.signal-id{font:600 .64rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.12em;color:#a9c8d6;padding:4px 7px;border:1px solid #405c72;border-radius:4px}
+.hero h1{position:relative}
+.hero h1>.hero-line{display:block;width:max-content;max-width:100%}
+.hero h1>.hero-line:last-child{background:none;color:#9cd9ff}
+.hero-line:last-child .type-glyph{color:var(--holo,#91e9f8)}
+.hero h1>.hero-line::after{content:"";position:absolute;left:0;right:10%;height:1px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#b5fff2 48%,transparent);box-shadow:0 0 15px #63fbd6}
+.hero h1>.hero-line:first-child::after{top:42%}
+.hero h1>.hero-line:last-child::after{top:94%}
+.type-word{display:inline-block;white-space:nowrap}
+.type-glyph{display:inline-block}
+.hero h1 span.type-word,.hero h1 span.type-glyph{display:inline-block;background:none}
+.hero h1 span.type-glyph{color:inherit}
+.hero h1 .hero-line:first-child,.hero h1 .hero-line:first-child .type-word,.hero h1 .hero-line:first-child .type-glyph{color:var(--ink)}
+.hero h1 .hero-line:last-child span.type-glyph{color:var(--holo,#91e9f8)}
+.section-head .num::before{content:"// ";opacity:.72}
+.section-head h2,.contact h2{max-width:100%}
+.section-head{min-width:0}
+.section-head h2{min-width:0}
+.type-target{--type-start:0ms}
+.section-sub,.job-group li,.contact .lede,.p-role{max-width:65ch}
+.motion-on .type-hero .type-glyph{animation:type-assemble .74s cubic-bezier(.18,.74,.2,1) both;animation-delay:calc(70ms + var(--i)*39ms)}
+.motion-on .type-hero .hero-line::after{animation:scan-type 1.6s .18s ease-out both}
+.motion-on .type-hero .hero-line:last-child::after{animation-delay:.42s}
+.motion-on .type-title.type-queued:not(.type-in){opacity:.15;transform:translateY(9px)}
+.motion-on .type-title.type-in{animation:type-title .66s cubic-bezier(.18,.72,.25,1) both;animation-delay:var(--type-start)}
+.motion-on .type-title.type-in .type-word{animation:word-lock .67s cubic-bezier(.18,.74,.2,1) both;animation-delay:calc(var(--type-start) + var(--i)*29ms)}
+.motion-on .type-copy.type-in{animation:copy-lift .59s cubic-bezier(.2,.8,.22,1) both;animation-delay:var(--type-start)}
+.motion-on .type-copy.type-queued:not(.type-in){opacity:.42;transform:translateY(7px)}
+.motion-on .type-target:focus-within,.motion-on a.type-target:focus{opacity:1!important;transform:none!important;animation:none!important}
+.signal-strip{display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 0;border-top:1px solid #2d4259;color:#b4c7dd;font:600 .72rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.075em;text-transform:uppercase}
+.signal-strip-note{color:var(--accent)}
+.signal-strip .signal-index{margin-left:auto;text-align:right;color:#a5accd}
+.motion-on .signal-id::after{content:"▮";color:#8affdc;margin-left:.45em;animation:cursor-fade 1.35s 4 alternate}
+.motion-on .signal-strip-note{animation:copy-lift .85s .33s both}
+.metric{font-variant-numeric:tabular-nums;position:relative}
+.metric-digit{color:inherit}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:9px;right:9px;bottom:3px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;opacity:.8}
+.motion-on .nav-links a::after{transition:transform .32s cubic-bezier(.18,.75,.2,1)}
+.nav-links a:hover::after,.nav-links a:focus-visible::after,.nav-links a.active::after{transform:scaleX(1)}
+@keyframes type-assemble{0%{opacity:0;transform:translateY(.43em) skewY(9deg);filter:blur(7px)}46%{opacity:1;text-shadow:3px 0 #8060e478,-3px 0 #50ffe58a}100%{opacity:1;transform:none;filter:none;text-shadow:none}}
+@keyframes scan-type{0%{opacity:0;transform:translateY(-.7em) scaleX(.08)}29%{opacity:.82}78%,100%{opacity:0;transform:translateY(.14em) scaleX(1)}}
+@keyframes type-title{from{opacity:.23;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes word-lock{from{transform:translateY(.32em);filter:blur(4px)}55%{text-shadow:2px 0 #83a9fd88,-2px 0 #5cffe06d}to{transform:none;filter:none;text-shadow:none}}
+@keyframes copy-lift{from{opacity:.52;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes cursor-fade{to{opacity:.26}}
+@media(max-width:860px){
+  .hero-grid>.photo-card{order:0;margin-top:0}
+  .hero-grid>div{order:-1}
+  .hero h1{margin-top:15px;margin-bottom:18px}
+  .hero h1>.hero-line{display:inline-block;margin-right:.11em}
+  .hero h1>.hero-line::after{display:none}
+  .mast-meta{margin-bottom:12px}
+}
+@media(max-width:500px){.hero h1{font-size:clamp(2.58rem,11vw,3.65rem)}.signal-index{display:none}.hero{padding-top:31px}}
+@media(prefers-reduced-motion:reduce),print{.motion-on .type-target,.motion-on .type-target *{animation:none!important;transform:none!important;opacity:1!important;filter:none!important}}
+
 </style>
 </head>
 <body>
@@ -479,7 +540,7 @@ footer{background:#080e17}
   <section class="hero" aria-label="Introduction">
     <div class="hero-grid">
       <div>
-        <p class="system-label">Portfolio / Operations Control</p>
+        <div class="mast-meta"><p class="system-label">Portfolio / Operations Control</p><span class="signal-id" aria-hidden="true">Edition 2050</span></div>
         <span class="role-tag">Supply Chain &amp; Operations</span>
         <h1><span>Nitesh</span> <span>Kumar</span></h1>
         <p class="headline">Supply Chain Management Executive at Bikanervala Foods Pvt. Ltd.</p>
@@ -525,6 +586,7 @@ footer{background:#080e17}
       </figure>
     </div>
 
+    <div class="signal-strip" aria-hidden="true"><span class="signal-strip-note">OPS / FIELD NOTES</span><span class="signal-index">01–06 // PROFESSIONAL PORTFOLIO</span></div>
     <div class="snapshot" aria-label="Professional snapshot">
       <div><div class="big">4+ years</div><div class="small">Supply chain &amp; operations experience</div></div>
       <div><div class="big">Since 2022</div><div class="small">At Bikanervala Foods Pvt. Ltd.</div></div>
@@ -823,6 +885,112 @@ footer{background:#080e17}
   addEventListener('resize', showProgress);
   sync();
   showProgress();
+})();
+
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const name = document.querySelector('.hero h1');
+  const glyphColors = ['#72f7d8','#7ef1e4','#89e6f3','#97d5ff','#adb5ff'];
+  if (name) {
+    name.classList.add('type-hero');
+    name.setAttribute('aria-label', name.textContent.trim().replace(/\s+/g, ' '));
+    let number = 0;
+    name.querySelectorAll(':scope > span').forEach((line, lineIndex) => {
+      const value = line.textContent;
+      line.classList.add('hero-line');
+      const word = document.createElement('span');
+      word.className = 'type-word';
+      [...value].forEach((letter, i) => {
+        const glyph = document.createElement('span');
+        glyph.className = 'type-glyph';
+        glyph.textContent = letter;
+        glyph.style.setProperty('--i', number++);
+        if (lineIndex) glyph.style.setProperty('--holo',glyphColors[i % glyphColors.length]);
+        word.append(glyph);
+      });
+      line.replaceChildren(word);
+    });
+  }
+  const groups = [
+    ['.section-head h2,.pillar h3,.job h3,.job-group h4,.skill-group h3,.ach h3,.edu h3,.tech h3,.contact h2','type-title'],
+    ['.hero .role-tag,.headline,.value-prop,.focus-row li,.hero .cta-row .btn,.p-name,.p-role,.snapshot .big,.snapshot .small,.section-sub,.pillar p,.job .company,.job .dates,.job-group li,.chips li,.ach p,.edu p,.tech p,.contact .lede,.contact-item,.contact .cta-row .btn,.foot-in > *','type-copy']
+  ];
+  const motion = () => root.classList.contains('motion-on');
+  const seen = new WeakSet();
+  let metricFrame = 0;
+  let metricDigits;
+  let countTarget;
+  const stopCount = () => {
+    cancelAnimationFrame(metricFrame);
+    metricFrame = 0;
+    if (countTarget) countTarget.replaceChildren('150');
+    countTarget = metricDigits = null;
+  };
+  const count = el => {
+    if (!motion() || el.textContent.trim() !== '150') return;
+    countTarget = el;
+    metricDigits = document.createElement('span');
+    metricDigits.className = 'metric-digit';
+    metricDigits.setAttribute('aria-hidden','true');
+    const accessible = document.createElement('span');
+    accessible.className = 'sr-metric';
+    accessible.textContent = '150';
+    accessible.style.cssText = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+    el.replaceChildren(accessible,metricDigits);
+    const start = performance.now();
+    const frame = now => {
+      const phase = Math.min(1,(now-start)/740);
+      metricDigits.textContent = String(Math.round(150*(1-(1-phase)**3))).padStart(3,'0');
+      if (phase<1 && motion()) metricFrame = requestAnimationFrame(frame);
+      else {
+        el.replaceChildren('150');
+        countTarget = metricDigits = null;
+        metricFrame = 0;
+      }
+    };
+    metricDigits.textContent = '000';
+    metricFrame = requestAnimationFrame(frame);
+  };
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      if (motion() && !seen.has(target)) {
+        if (target.classList.contains('metric')) count(target);
+        else target.classList.add('type-in');
+      }
+      target.classList.remove('type-queued');
+      seen.add(target);
+      io.unobserve(target);
+    }
+  }, {threshold:.08});
+  for (const [selector,kind] of groups) {
+    for (const el of document.querySelectorAll(selector)) {
+      el.classList.add('type-target',kind);
+      const sequence = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+      el.style.setProperty('--type-start',Math.min(5,sequence)*39+'ms');
+      if (kind === 'type-title' && el.childNodes.length === 1 && el.firstChild.nodeType === 3) {
+        const fragment = document.createDocumentFragment();
+        let index = 0;
+        for (const part of el.textContent.split(/(\s+)/)) {
+          if (!part || /^\s+$/.test(part)) {fragment.append(part);continue;}
+          const word = document.createElement('span');
+          word.className = 'type-word';
+          word.style.setProperty('--i',index++);
+          word.textContent = part;
+          fragment.append(word);
+        }
+        el.replaceChildren(fragment);
+      }
+      if (motion() && el.getBoundingClientRect().top > innerHeight) el.classList.add('type-queued');
+      io.observe(el);
+    }
+  }
+  const metric = document.querySelector('.metric');
+  if (metric) io.observe(metric);
+  new MutationObserver(() => {if (!motion()) stopCount();}).observe(root,{attributes:true,attributeFilter:['class']});
 })();
 
 </script>
