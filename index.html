@@ -433,21 +433,19 @@ h2{font-size:clamp(1.73rem,5vw,3.18rem);letter-spacing:-.05em}
 .contact .contact-item{background:#101f32;border-color:#395270}
 .contact .lede,.contact .label{color:var(--ink-2)}
 footer{background:#080e17}
-.motion-btn{min-height:39px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink-2);font:600 .72rem "IBM Plex Mono",monospace;cursor:pointer;white-space:nowrap}
-.motion-btn[hidden]{display:none}
 .motion-on .orbit-a{animation:turn 28s linear infinite}
 .motion-on .orbit-b{animation:turn 39s linear infinite reverse}
 .motion-on .signal-bars i{animation:signal 1.65s ease-in-out infinite alternate;animation-delay:var(--d)}
 .motion-on .role-tag::before{animation:signal 1.8s ease-in-out infinite alternate}
-.motion-on .hero-grid>div{animation:arrive .7s both}
-.motion-on .photo-card{animation:arrive .85s .12s both}
+.motion-on .hero-grid.fx-in>div{animation:arrive .7s both}
+.motion-on .hero-grid.fx-in .photo-card{animation:arrive .85s .12s both}
 .motion-on .fx-pending{opacity:0;transform:translateY(18px)}
 .motion-on .fx-pending:focus-within,.motion-on .fx-in{opacity:1;transform:none;transition:opacity .55s,transform .55s}
 @keyframes turn{to{transform:rotate(1turn)}}
 @keyframes signal{to{opacity:.38;transform:scaleY(.65)}}
 @keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:27px}.photo-card{max-width:500px}.motion-btn{margin-left:auto}.nav .menu-btn{margin-left:0}.nav-in{min-height:61px}.portrait-stage{max-width:250px}.hero{padding-top:42px}}
-@media(max-width:380px){.brand{gap:5px;font-size:.81rem}.motion-btn{padding-inline:7px;font-size:.63rem}.nav-in{gap:7px}.menu-btn{padding-inline:8px}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:27px}.photo-card{max-width:500px}.nav-in{min-height:61px}.portrait-stage{max-width:250px}.hero{padding-top:42px}}
+@media(max-width:380px){.brand{gap:5px;font-size:.81rem}.nav-in{gap:7px}.menu-btn{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion-on .fx-pending{opacity:1;transform:none}}
 @media print{:root{color-scheme:light}body,.snapshot,.contact,.pillar,.job,.skill-group,.ach,.edu,.tech{background:#fff!important;color:#000!important}body *{color:#000!important;text-shadow:none!important}h1 span:last-child{background:none!important}.photo-card,.hero::before,.ach::after{display:none}.motion-on .fx-pending{opacity:1;transform:none}}
 
@@ -475,9 +473,9 @@ footer{background:#080e17}
 .section-head h2{min-width:0}
 .type-target{--type-start:0ms}
 .section-sub,.job-group li,.contact .lede,.p-role{max-width:65ch}
-.motion-on .type-hero .type-glyph{animation:type-assemble .74s cubic-bezier(.18,.74,.2,1) both;animation-delay:calc(70ms + var(--i)*39ms)}
-.motion-on .type-hero .hero-line::after{animation:scan-type 1.6s .18s ease-out both}
-.motion-on .type-hero .hero-line:last-child::after{animation-delay:.42s}
+.motion-on .hero-grid.fx-in .type-hero .type-glyph{animation:type-assemble .74s cubic-bezier(.18,.74,.2,1) both;animation-delay:calc(70ms + var(--i)*39ms)}
+.motion-on .hero-grid.fx-in .type-hero .hero-line::after{animation:scan-type 1.6s .18s ease-out both}
+.motion-on .hero-grid.fx-in .type-hero .hero-line:last-child::after{animation-delay:.42s}
 .motion-on .type-title.type-queued:not(.type-in){opacity:.15;transform:translateY(9px)}
 .motion-on .type-title.type-in{animation:type-title .66s cubic-bezier(.18,.72,.25,1) both;animation-delay:var(--type-start)}
 .motion-on .type-title.type-in .type-word{animation:word-lock .67s cubic-bezier(.18,.74,.2,1) both;animation-delay:calc(var(--type-start) + var(--i)*29ms)}
@@ -528,15 +526,60 @@ footer{background:#080e17}
 @keyframes cat-blink{0%,43%,50%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.13)}}
 @keyframes cat-spark{0%,100%{opacity:.46}50%{opacity:1}}
 @media print{.contact-cat{display:none}}
+
+/* Ambient motion runs while the page is still; text itself stays readable. */
+body{isolation:isolate}
+.ambient-light{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ambient-light::before{content:"";position:absolute;inset:-18% -12%;background:radial-gradient(ellipse at 24% 42%,#46f1cf1c,transparent 33%),radial-gradient(ellipse at 73% 62%,#9b96ff1f,transparent 35%);opacity:.58}
+.motion-on .ambient-light::before{animation:ambient-drift 16s ease-in-out infinite alternate}
+.motion-on .mono-badge{animation:badge-breathe 4.5s ease-in-out infinite}
+.ach .metric{width:max-content;max-width:100%;isolation:isolate}
+.ach .metric::after{content:"";position:absolute;left:0;bottom:-.04em;width:100%;height:2px;background:linear-gradient(90deg,transparent,#7affdf,#abaaff,transparent);transform-origin:center;opacity:.4;pointer-events:none}
+.motion-on .ach.fx-in .metric{animation:stat-glow 3.2s ease-in-out infinite}
+.motion-on .ach.fx-in .metric::after{animation:stat-scan 3.2s ease-in-out infinite}
+@keyframes ambient-drift{from{transform:translate(-7%,2%) scale(1.02);opacity:.45}to{transform:translate(8%,-5%) scale(1.14);opacity:.95}}
+@keyframes badge-breathe{50%{box-shadow:0 0 23px #70f6d770}}
+@keyframes stat-glow{0%,100%{text-shadow:0 0 9px #6bffdc2e}50%{text-shadow:0 0 19px #64ffdb9c,0 0 35px #9c96ff79}}
+@keyframes stat-scan{0%,100%{opacity:.33;transform:scaleX(.58)}50%{opacity:1;transform:scaleX(1)}}
+@media print{.ambient-light,.ach .metric::after{display:none}}
+
+/* Technical skills: highlight the panel without moving the words. */
+.tech{position:relative;isolation:isolate;overflow:hidden;border-color:#56b6b2;background:radial-gradient(ellipse at 100% 0,#38356a88,transparent 66%),linear-gradient(130deg,#163741,#111d31);box-shadow:inset 0 0 25px #6ff7db15,0 0 20px #4adac41c}
+.tech h3{color:#9affea}
+.tech h3::before{content:"";display:inline-block;width:.52em;height:.52em;margin-right:.6em;vertical-align:.13em;transform:rotate(45deg);background:#83ffe3;box-shadow:0 0 12px #79e7ff}
+.tech .chips li{border:1px solid #47708a;background:#162c42;color:#e0fbff}
+.tech::after{content:"";position:absolute;inset:0 auto 0 -36%;width:32%;background:linear-gradient(90deg,transparent,#8bffe41d,transparent);transform:skewX(-14deg);pointer-events:none;z-index:-1}
+.motion-on .tech.fx-in::after{animation:tech-sweep 7s ease-in-out infinite}
+.motion-on .tech.fx-in .chips li.type-in{animation:tech-chip .62s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--type-start)}
+@keyframes tech-sweep{0%,16%{transform:translateX(0) skewX(-14deg)}65%,100%{transform:translateX(470%) skewX(-14deg)}}
+@keyframes tech-chip{from{opacity:.52;transform:translateY(7px);box-shadow:0 0 11px #8dffe374}to{opacity:1;transform:none;box-shadow:none}}
+
+/* Icons animate independently, so link text stays fixed. */
+.contact .value a{display:inline-flex;align-items:center;gap:9px;max-width:100%}
+.contact-icon{width:21px;height:21px;flex:none;overflow:visible;color:#8efce2}
+.contact-icon--linkedin{color:#80bbff}
+.motion-on .contact.fx-in .contact-icon--mail{animation:mail-float 2.6s ease-in-out infinite}
+.motion-on .contact.fx-in .contact-icon--phone .phone-wave{animation:phone-signal 1.7s ease-in-out infinite}
+.motion-on .contact.fx-in .contact-icon--linkedin{animation:linkedin-glow 3.2s ease-in-out infinite}
+@keyframes mail-float{50%{transform:translateY(-4px)}}
+@keyframes phone-signal{0%,100%{opacity:.33}48%{opacity:1}}
+@keyframes linkedin-glow{50%{transform:translateY(-2px);filter:drop-shadow(0 0 7px #83baff)}}
+#about .pillar .icon{overflow:hidden}
+.motion-on #about .pillar.fx-in:nth-child(1) .icon svg{animation:inventory-lift 3s ease-in-out infinite}
+.motion-on #about .pillar.fx-in:nth-child(2) .icon svg{animation:vendor-pulse 3.5s ease-in-out infinite}
+.motion-on #about .pillar.fx-in:nth-child(3) .icon svg{animation:truck-drive 2.8s ease-in-out infinite}
+@keyframes inventory-lift{50%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes vendor-pulse{50%{transform:scale(1.12);filter:drop-shadow(0 0 4px #85f9de)}}
+@keyframes truck-drive{0%{opacity:0;transform:translateX(-8px)}15%{opacity:1}58%,79%{opacity:1;transform:translateX(7px)}100%{opacity:0;transform:translateX(12px)}}
 </style>
 </head>
 <body>
+<div class="ambient-light" aria-hidden="true"></div>
 <a class="skip" href="#top">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top"><span class="mono-badge" aria-hidden="true">NK</span> Nitesh Kumar</a>
-    <button class="motion-btn" id="motionToggle" type="button" hidden>Pause motion</button>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <a href="#about">About</a>
@@ -805,15 +848,15 @@ footer{background:#080e17}
       <div class="contact-grid">
         <div class="contact-item">
           <div class="label">Email</div>
-          <div class="value"><a href="mailto:me@nitesh.cc">me@nitesh.cc</a></div>
+          <div class="value"><a href="mailto:me@nitesh.cc"><svg class="contact-icon contact-icon--mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>me@nitesh.cc</a></div>
         </div>
         <div class="contact-item">
           <div class="label">Phone</div>
-          <div class="value"><a href="tel:+917004956374">+91 70049 56374</a></div>
+          <div class="value"><a href="tel:+917004956374"><svg class="contact-icon contact-icon--phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z"/><path class="phone-wave" d="M15 4a5 5 0 0 1 5 5M15 1a8 8 0 0 1 8 8"/></svg>+91 70049 56374</a></div>
         </div>
         <div class="contact-item">
           <div class="label">LinkedIn</div>
-          <div class="value"><a href="https://www.linkedin.com/in/niteshcc/" target="_blank" rel="noopener noreferrer">linkedin.com/in/niteshcc</a></div>
+          <div class="value"><a href="https://www.linkedin.com/in/niteshcc/" target="_blank" rel="noopener noreferrer"><svg class="contact-icon contact-icon--linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor" stroke="none"/><path d="M7 10v7m0-10v.2M11 17v-7m0 3c0-4 6-4 6 0v4" fill="none" stroke="#111f31" stroke-width="2"/></svg>linkedin.com/in/niteshcc</a></div>
         </div>
       </div>
       <div class="cta-row">
@@ -876,38 +919,28 @@ footer{background:#080e17}
 <script>
 (() => {
   const root = document.documentElement;
-  const button = document.getElementById('motionToggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false;
-  try { paused = localStorage.getItem('portfolio-motion') === 'off'; } catch {}
-  const items = document.querySelectorAll('.section-head,.pillar,.job,.skill-group,.ach,.edu,.tech,.contact');
+  const items = document.querySelectorAll('.hero-grid,.section-head,.pillar,.job,.skill-group,.ach,.edu,.tech,.contact');
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('fx-in');
-      observer.unobserve(entry.target);
+      const el = entry.target;
+      el.classList.toggle('fx-in', entry.isIntersecting);
+      el.classList.toggle('fx-pending', !entry.isIntersecting && !el.matches('.hero-grid'));
     }
-  }, { rootMargin: '0px 0px -5% 0px' }) : null;
+  }, { rootMargin: '12px 0px' }) : null;
   const sync = () => {
-    const on = !paused && !reduced.matches;
+    const on = !reduced.matches;
     root.classList.toggle('motion-on', on);
-    button.hidden = reduced.matches;
-    button.textContent = on ? 'Pause motion' : 'Play motion';
     for (const item of items) {
-      if (on && observer && !item.classList.contains('fx-in')) {
-        if (item.getBoundingClientRect().top > innerHeight) item.classList.add('fx-pending');
+      if (on && observer) {
+        if (item.getBoundingClientRect().top > innerHeight && !item.matches('.hero-grid')) item.classList.add('fx-pending');
         observer.observe(item);
-      } else if (!on) {
-        item.classList.remove('fx-pending');
+      } else {
+        item.classList.remove('fx-pending','fx-in');
         observer?.unobserve(item);
       }
     }
   };
-  button.addEventListener('click', () => {
-    paused = !paused;
-    try { localStorage.setItem('portfolio-motion', paused ? 'off' : 'on'); } catch {}
-    sync();
-  });
   reduced.addEventListener?.('change', sync);
   document.addEventListener('keydown', event => {
     const menu = document.getElementById('menuBtn');
@@ -963,7 +996,6 @@ footer{background:#080e17}
     ['.hero .role-tag,.headline,.value-prop,.focus-row li,.hero .cta-row .btn,.p-name,.p-role,.snapshot .big,.snapshot .small,.section-sub,.pillar p,.job .company,.job .dates,.job-group li,.chips li,.ach p,.edu p,.tech p,.contact .lede,.contact-item,.contact .cta-row .btn,.foot-in > *','type-copy']
   ];
   const motion = () => root.classList.contains('motion-on');
-  const seen = new WeakSet();
   let metricFrame = 0;
   let metricDigits;
   let countTarget;
@@ -1001,16 +1033,21 @@ footer{background:#080e17}
   if (!('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      if (motion() && !seen.has(target)) {
-        if (target.classList.contains('metric')) count(target);
-        else target.classList.add('type-in');
+      const isMetric = target.classList.contains('metric');
+      if (!isIntersecting) {
+        if (target === countTarget) stopCount();
+        if (!isMetric) {
+          target.classList.remove('type-in');
+          target.classList.toggle('type-queued', motion());
+        }
+        continue;
       }
       target.classList.remove('type-queued');
-      seen.add(target);
-      io.unobserve(target);
+      if (!motion()) continue;
+      if (isMetric) count(target);
+      else target.classList.add('type-in');
     }
-  }, {threshold:.08});
+  }, {rootMargin:'12px 0px'});
   for (const [selector,kind] of groups) {
     for (const el of document.querySelectorAll(selector)) {
       el.classList.add('type-target',kind);
